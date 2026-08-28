@@ -36,6 +36,7 @@ button{flex:1;border:none;border-radius:12px;padding:14px 18px;font-size:16px;fo
 .error{font-size:18px;line-height:1.7;font-weight:700;color:#dc2626}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
 .stat{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px;font-size:17px;font-weight:700;text-align:center}
+.stat-total{background:#dbeafe;border:2px solid #2563eb;border-radius:10px;padding:12px;font-size:17px;font-weight:700;text-align:center;grid-column:1/-1;margin-top:6px}
 .count{font-size:18px;font-weight:800}
 @media (max-width:560px){
 .container{margin:20px auto;padding:14px}
@@ -108,6 +109,7 @@ U:countBase(rna,"U"),
 G:countBase(rna,"G"),
 C:countBase(rna,"C")
 };
+counts.total=counts.A+counts.U+counts.G+counts.C;
 const begin=rna.indexOf("AUG");
 if(begin===-1){
 return{type:"message",message:"どこからアミノ酸を合成したらいいかわかりません",counts:counts,aminoAcids:[],aminoAcidCount:0};
@@ -137,6 +139,7 @@ html+=`<div class="stat">A:<span class="count">${result.counts.A}</span>個</div
 html+=`<div class="stat">U:<span class="count">${result.counts.U}</span>個</div>`;
 html+=`<div class="stat">G:<span class="count">${result.counts.G}</span>個</div>`;
 html+=`<div class="stat">C:<span class="count">${result.counts.C}</span>個</div>`;
+html+=`<div class="stat-total">合計:<span class="count">${result.counts.total}</span>個</div>`;
 html+=`</div></div>`;
 }
 html+=`<div class="section"><h2 class="section-title">合成されたアミノ酸の数</h2><div class="stat">${result.aminoAcidCount}個</div></div>`;
