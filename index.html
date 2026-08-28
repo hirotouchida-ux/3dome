@@ -14,12 +14,18 @@ h1{margin:0 0 20px;font-size:28px;text-align:center}
 label{display:block;margin:0 0 8px;font-weight:700}
 textarea{width:100%;min-height:130px;padding:14px;border:2px solid #d1d5db;border-radius:12px;font-size:18px;letter-spacing:2px;resize:vertical;font-family:monospace}
 textarea:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.base-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.base-btn{border:2px solid #2563eb;background:#fff;color:#2563eb;border-radius:12px;padding:16px;font-size:24px;font-weight:900;cursor:pointer;transition:all 0.2s}
+.base-btn:hover{background:#2563eb;color:#fff}
+.base-btn:active{transform:scale(0.95)}
 .buttons{display:flex;gap:12px;margin-top:16px}
 button{flex:1;border:none;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:700;cursor:pointer}
 #runBtn{background:#2563eb;color:#fff}
 #runBtn:hover{background:#1d4ed8}
 #resetBtn{background:#e5e7eb;color:#111827}
 #resetBtn:hover{background:#d1d5db}
+#clearBtn{background:#fef3c7;color:#92400e}
+#clearBtn:hover{background:#fde68a}
 .result{margin-top:24px;padding:20px;border-radius:14px;background:#f9fafb;border:1px solid #e5e7eb;display:none}
 .result.show{display:block}
 .section{margin-bottom:18px}
@@ -46,8 +52,15 @@ h1{font-size:24px}
 <h1>RNA翻訳アプリ</h1>
 <p class="description">A、U、G、CでできたRNA配列を入力すると、合成されたアミノ酸配列を表示します。</p>
 <label for="rnaInput">RNA配列</label>
-<textarea id="rnaInput" placeholder="A、U、G、Cを入力"></textarea>
+<textarea id="rnaInput" placeholder="下のボタンで入力できます"></textarea>
+<div class="base-buttons">
+<button class="base-btn" type="button" data-base="A">A</button>
+<button class="base-btn" type="button" data-base="U">U</button>
+<button class="base-btn" type="button" data-base="G">G</button>
+<button class="base-btn" type="button" data-base="C">C</button>
+</div>
 <div class="buttons">
+<button id="clearBtn" type="button">クリア</button>
 <button id="runBtn" type="button">合成する</button>
 <button id="resetBtn" type="button">リセット</button>
 </div>
@@ -130,14 +143,27 @@ html+=`<div class="section"><h2 class="section-title">合成されたアミノ�
 resultBox.innerHTML=html;
 resultBox.classList.add("show");
 }
+const inputBox=document.getElementById("rnaInput");
+document.querySelectorAll(".base-btn").forEach(function(btn){
+btn.addEventListener("click",function(){
+const base=this.getAttribute("data-base");
+inputBox.value+=base;
+inputBox.focus();
+});
+});
+document.getElementById("clearBtn").addEventListener("click",function(){
+inputBox.value="";
+inputBox.focus();
+});
 document.getElementById("runBtn").addEventListener("click",function(){
-render(analyze(document.getElementById("rnaInput").value));
+render(analyze(inputBox.value));
 });
 document.getElementById("resetBtn").addEventListener("click",function(){
-document.getElementById("rnaInput").value="";
+inputBox.value="";
 const resultBox=document.getElementById("result");
 resultBox.innerHTML="";
 resultBox.classList.remove("show");
+inputBox.focus();
 });
 document.getElementById("rnaInput").addEventListener("input",function(){
 this.value=this.value.toUpperCase();
